@@ -1,6 +1,8 @@
 # deploy/delivery_labels.spec
 import os
 
+from PyInstaller.utils.hooks import collect_submodules
+
 # Pega o diretório atual (deploy/, por causa do cd deploy)
 base_path = os.path.abspath(os.getcwd())  # deploy/
 # Ajusta pra raiz do projeto subindo um nível
@@ -13,8 +15,13 @@ a = Analysis(
     datas=[
         (os.path.join(base_path, 'templates', '*.zpl'), 'templates'),
         (os.path.join(base_path, 'resources', 'icons', '*.ico'), 'resources/icons'),
+        # Migrations aplicadas ao iniciar o programa (database/migrator.py)
+        (os.path.join(base_path, 'database', 'migrations', 'env.py'), 'database/migrations'),
+        (os.path.join(base_path, 'database', 'migrations', 'script.py.mako'), 'database/migrations'),
+        (os.path.join(base_path, 'database', 'migrations', 'versions', '*.py'), 'database/migrations/versions'),
     ],
-    hiddenimports=['pywin32'],
+    # O Alembic carrega env.py e as migrations dinamicamente: garante seus módulos no pacote
+    hiddenimports=['pywin32'] + collect_submodules('alembic', filter=lambda name: '.testing' not in name),
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
