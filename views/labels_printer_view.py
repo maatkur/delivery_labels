@@ -10,6 +10,7 @@ from helpers import WidgetHelper
 from helpers.date_helper import DateHelper
 from helpers.query_helper import QueryHelper
 from helpers.sanitize_str_helper import SanitizeStrHelper
+from infrastructure.printer.printer import Printer
 from ui import LabelPrinterWindow
 from views.labels_report_view import PrintedLabelsView
 from views.password_chage_view import ChangePasswordView
@@ -358,7 +359,8 @@ class LabelsPrinterView(QMainWindow):
             "order_id": order_number,
             "is_reprint": False,
             "reprint_reason": None,
-            "interval": interval
+            "interval": interval,
+            "printed_at": DateHelper.now()
         }
 
         if self.reprint_frame_activated:
@@ -367,20 +369,14 @@ class LabelsPrinterView(QMainWindow):
 
         if label["reprint_reason"] == "Pedido complementar/parcial":
             label["order_id"] = label["order_id"] + rf"/{self.ui.complement_id_combo_box.currentText()}"
-        
-        log_data = label.copy()
-        
-        for i in range(label["volumes"]):
-            label["current_label"] = i + 1
-            print(label)
-            print("--------------------------------")
-        if interval and log_data["is_reprint"]:
-                log_data[
-                        "reprint_reason"] = f"{log_data['reprint_reason']} (intervalo: {interval[0]};{interval[1]})"
-                RepositoryManager.printer_logs_repository().create_printer_log(log_data)
 
-        #Printer.print_label(label)
-        
+        try:
+            # Imprime e grava o log (com o intervalo, quando houver)
+            Printer.print_label(label)
+        except Exception:
+            # O erro já foi exibido pelo Printer; mantém a tela para nova tentativa
+            return
+
         self.new_search()
 
     def manage_print_permissions(self) -> None:

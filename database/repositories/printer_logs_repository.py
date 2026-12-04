@@ -22,6 +22,12 @@ class PrinterLogsRepository(RepositoryConfig):
             reprint_reason=printer_log_data["reprint_reason"]
         )
 
+        # Usa o mesmo instante impresso na etiqueta; sem ele, valem os defaults do modelo
+        printed_at = printer_log_data.get("printed_at")
+        if printed_at:
+            new_printer_log.printed_at = printed_at.date()
+            new_printer_log.printed_time = printed_at.time()
+
         # Agora adiciona essa instância ao banco
         self.execute_and_commit(new_printer_log)
 

@@ -78,8 +78,8 @@ class Ui_MainWindow(object):
         self.horizontalLayout_2 = QHBoxLayout(self.table_frame)
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
         self.tableWidget = QTableWidget(self.table_frame)
-        if (self.tableWidget.columnCount() < 6):
-            self.tableWidget.setColumnCount(6)
+        if (self.tableWidget.columnCount() < 7):
+            self.tableWidget.setColumnCount(7)
         font = QFont()
         font.setPointSize(11)
         font.setBold(True)
@@ -99,18 +99,22 @@ class Ui_MainWindow(object):
         __qtablewidgetitem3.setTextAlignment(Qt.AlignCenter);
         __qtablewidgetitem3.setFont(font);
         self.tableWidget.setHorizontalHeaderItem(3, __qtablewidgetitem3)
+        __qtablewidgetitem4 = QTableWidgetItem()
+        __qtablewidgetitem4.setTextAlignment(Qt.AlignCenter);
+        __qtablewidgetitem4.setFont(font);
+        self.tableWidget.setHorizontalHeaderItem(4, __qtablewidgetitem4)
         font1 = QFont()
         font1.setPointSize(11)
         font1.setBold(True)
         font1.setStrikeOut(False)
-        __qtablewidgetitem4 = QTableWidgetItem()
-        __qtablewidgetitem4.setTextAlignment(Qt.AlignCenter);
-        __qtablewidgetitem4.setFont(font1);
-        self.tableWidget.setHorizontalHeaderItem(4, __qtablewidgetitem4)
         __qtablewidgetitem5 = QTableWidgetItem()
         __qtablewidgetitem5.setTextAlignment(Qt.AlignCenter);
-        __qtablewidgetitem5.setFont(font);
+        __qtablewidgetitem5.setFont(font1);
         self.tableWidget.setHorizontalHeaderItem(5, __qtablewidgetitem5)
+        __qtablewidgetitem6 = QTableWidgetItem()
+        __qtablewidgetitem6.setTextAlignment(Qt.AlignCenter);
+        __qtablewidgetitem6.setFont(font);
+        self.tableWidget.setHorizontalHeaderItem(6, __qtablewidgetitem6)
         self.tableWidget.setObjectName(u"tableWidget")
         self.tableWidget.setStyleSheet(u"background-color: rgb( 245, 190, 11);\n"
 "color: black;")
@@ -140,8 +144,10 @@ class Ui_MainWindow(object):
         ___qtablewidgetitem3 = self.tableWidget.horizontalHeaderItem(3)
         ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"Data da emiss\u00e3o", None));
         ___qtablewidgetitem4 = self.tableWidget.horizontalHeaderItem(4)
-        ___qtablewidgetitem4.setText(QCoreApplication.translate("MainWindow", u"Reimpressa", None));
+        ___qtablewidgetitem4.setText(QCoreApplication.translate("MainWindow", u"Hor\u00e1rio", None));
         ___qtablewidgetitem5 = self.tableWidget.horizontalHeaderItem(5)
-        ___qtablewidgetitem5.setText(QCoreApplication.translate("MainWindow", u"Motivo", None));
+        ___qtablewidgetitem5.setText(QCoreApplication.translate("MainWindow", u"Reimpressa", None));
+        ___qtablewidgetitem6 = self.tableWidget.horizontalHeaderItem(6)
+        ___qtablewidgetitem6.setText(QCoreApplication.translate("MainWindow", u"Motivo", None));
     # retranslateUi
 

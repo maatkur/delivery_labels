@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Date, ForeignKey, Boolean
+from sqlalchemy import Column, Integer, String, Date, Time, ForeignKey, Boolean
 import pytz
 from datetime import datetime
 from database.base import Base
@@ -14,6 +14,8 @@ class PrinterLog(Base):
 
     # Ajusta o fuso horário para o Brasil e usa apenas a data
     printed_at = Column(Date, default=lambda: datetime.now(pytz.timezone('America/Sao_Paulo')).date())
+    # Horário da impressão (nulo para registros anteriores à criação da coluna)
+    printed_time = Column(Time, default=lambda: datetime.now(pytz.timezone('America/Sao_Paulo')).time().replace(microsecond=0))
 
     is_reprint = Column(Boolean, default=False)  # Flag para identificar reimpressão
     reprint_reason = Column(String(255), nullable=True)  # Justificativa opcional
@@ -21,6 +23,6 @@ class PrinterLog(Base):
     def __repr__(self):
         return (
             f"<PrinterLog(id={self.id}, order_id={self.order_id}, user_id={self.user_id}, "
-            f"volumes={self.volumes}, printed_at={self.printed_at}, "
+            f"volumes={self.volumes}, printed_at={self.printed_at}, printed_time={self.printed_time}, "
             f"is_reprint={self.is_reprint}, reprint_reason='{self.reprint_reason}')>"
         )

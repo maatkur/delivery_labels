@@ -225,6 +225,20 @@ color: black;</string>
          </column>
          <column>
           <property name="text">
+           <string>Horário</string>
+          </property>
+          <property name="font">
+           <font>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="textAlignment">
+           <set>AlignCenter</set>
+          </property>
+         </column>
+         <column>
+          <property name="text">
            <string>Reimpressa</string>
           </property>
           <property name="font">

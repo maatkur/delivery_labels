@@ -42,7 +42,7 @@ class PrintedLabelsView(QMainWindow):
         WidgetHelper.clear_table(self.ui.tableWidget)
 
         self.ui.tableWidget.setRowCount(len(data))  # Define o número de linhas
-        self.ui.tableWidget.setColumnCount(6)  # Define o número de colunas
+        self.ui.tableWidget.setColumnCount(7)  # Define o número de colunas
 
         # Preenche as linhas da tabela
         for row_idx, log in enumerate(data):
@@ -52,6 +52,7 @@ class PrintedLabelsView(QMainWindow):
                 QTableWidgetItem(str(log.user_id)),
                 QTableWidgetItem(str(log.volumes)),
                 QTableWidgetItem(log.printed_at.strftime("%Y-%m-%d")),
+                QTableWidgetItem(log.printed_time.strftime("%H:%M:%S") if log.printed_time else "-"),
                 QTableWidgetItem("Sim" if log.is_reprint else "Não"),
                 QTableWidgetItem(log.reprint_reason or "Nenhum"),
             ]
